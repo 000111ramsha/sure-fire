@@ -27,7 +27,7 @@ export function TopBar() {
               <div className="bg-green-600 text-white p-2 rounded-lg">
                 <div className="w-6 h-6 flex items-center justify-center font-bold text-lg">SF</div>
               </div>
-              <span className="text-xl font-bold text-gray-900">SureFire Heating</span>
+              <span className="text-xl font-bold text-gray-900">SureFire</span>
             </div>
 
             {/* Desktop Navigation */}
@@ -73,7 +73,7 @@ export function TopBar() {
                     <div className="bg-green-600 text-white p-2 rounded-lg">
                       <div className="w-6 h-6 flex items-center justify-center font-bold text-lg">SF</div>
                     </div>
-                    <span className="text-xl font-bold">SureFire Heating</span>
+                    <span className="text-xl font-bold">SureFire</span>
                   </div>
 
                   <nav className="flex flex-col gap-4">

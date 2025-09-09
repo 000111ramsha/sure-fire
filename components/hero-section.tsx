@@ -5,6 +5,7 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Star, Shield, FileText, Camera, Award } from "lucide-react"
+import heroImage from "@/app/images/hero-image.jpg"
 
 export function HeroSection() {
   const [postcode, setPostcode] = useState("")
@@ -50,19 +51,6 @@ export function HeroSection() {
                     fastest
                   </span>{" "}
                   fix
-                  <svg
-                    className="absolute -bottom-2 left-0 w-full h-3"
-                    viewBox="0 0 300 12"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                  >
-                    <path
-                      d="M5 6C50 2 100 2 150 6C200 10 250 10 295 6"
-                      stroke="#16a34a"
-                      strokeWidth="4"
-                      strokeLinecap="round"
-                    />
-                  </svg>
                 </span>{" "}
                 starts here.
               </h1>
@@ -71,25 +59,50 @@ export function HeroSection() {
 
             <div className="space-y-6">
               <div className="flex flex-col sm:flex-row gap-3 max-w-lg">
-                <Input
-                  type="text"
-                  placeholder="Enter postcode (ST…)"
-                  value={postcode}
-                  onChange={handlePostcodeChange}
-                  className={`text-lg h-14 flex-1 rounded-full border-2 ${
-                    isValid === false ? "border-red-500" : isValid === true ? "border-green-500" : "border-gray-200"
-                  }`}
-                />
+                <div className="relative flex-1">
+                  <Input
+                    type="text"
+                    placeholder="Enter your postcode (ST…)"
+                    value={postcode}
+                    onChange={handlePostcodeChange}
+                    className={`text-lg h-14 w-full rounded-full border-2 pl-6 pr-12 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 ${
+                      isValid === false 
+                        ? "border-red-500 bg-red-50" 
+                        : isValid === true 
+                        ? "border-green-500 bg-green-50" 
+                        : "border-gray-300 hover:border-green-400"
+                    }`}
+                  />
+                  {isValid === true && (
+                    <div className="absolute right-4 top-1/2 transform -translate-y-1/2 text-green-600">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                      </svg>
+                    </div>
+                  )}
+                  {isValid === false && (
+                    <div className="absolute right-4 top-1/2 transform -translate-y-1/2 text-red-500">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                      </svg>
+                    </div>
+                  )}
+                </div>
                 <Button
                   onClick={handleCheckAvailability}
                   disabled={!isValid}
-                  className="bg-green-600 hover:bg-green-700 text-white h-14 px-8 text-lg font-semibold rounded-full"
+                  className="bg-green-600 hover:bg-green-700 text-white h-14 px-8 text-lg font-semibold rounded-full shadow-lg hover:shadow-xl transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Check availability
                 </Button>
               </div>
 
-              <p className="text-sm text-slate-600">Stoke-on-Trent postcodes only (ST1–ST9)</p>
+              <p className="text-sm text-slate-600 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Stoke-on-Trent postcodes only (ST1–ST9)
+              </p>
 
               <div className="flex flex-wrap gap-4 text-green-600 font-medium">
                 <Button
@@ -122,7 +135,7 @@ export function HeroSection() {
             <div className="relative bg-green-600 rounded-3xl p-8 transform rotate-3 shadow-2xl">
               <div className="bg-white rounded-2xl p-6 transform -rotate-3">
                 <img
-                  src="/professional-heating-engineer-fixing-modern-boiler.jpg"
+                  src={heroImage.src}
                   alt="Professional heating engineer"
                   className="w-full h-64 object-cover rounded-xl"
                 />

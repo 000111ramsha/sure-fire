@@ -72,7 +72,7 @@ export default function Home() {
       <FaqsSection />
       <Footer />
       <MobileCTABar onBookNow={handleMobileBookNow} />
-      <div className="h-20 md:hidden" />
+      <div className="h-12 md:hidden" />
     </div>
   )
 }
