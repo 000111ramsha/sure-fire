@@ -98,40 +98,40 @@ export function ServicesGrid({ onServiceSelect }: ServicesGridProps) {
   }
 
   return (
-    <section className="py-16 bg-white">
+    <section className="py-12 sm:py-16 bg-white">
       <div className="max-w-7xl mx-auto px-4">
-        <div className="text-center mb-12 md:mb-16">
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+        <div className="text-center mb-8 sm:mb-10 md:mb-16">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-3 sm:mb-4">
             Boiler trouble? We handle it all.
           </h2>
-          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
             Professional heating services across Stoke-on-Trent. Book your deposit to secure a Gas Safe engineer.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-8 sm:mb-10">
           {services.map((service) => {
             const IconComponent = service.icon
             return (
               <Card
                 key={service.id}
-                className="bg-white hover:shadow-lg transition-all duration-300 border border-green-100 rounded-2xl overflow-hidden group"
+                className="bg-white hover:shadow-lg transition-all duration-300 border border-green-100 rounded-xl sm:rounded-2xl overflow-hidden group"
               >
-                <CardHeader className="text-center pb-4">
-                  <div className="mx-auto mb-4 p-4 rounded-full bg-green-50 w-fit group-hover:bg-green-100 transition-colors duration-300">
-                    <IconComponent className={`h-8 w-8 ${service.color}`} />
+                <CardHeader className="text-center pb-3 sm:pb-4">
+                  <div className="mx-auto mb-3 sm:mb-4 p-3 sm:p-4 rounded-full bg-green-50 w-fit group-hover:bg-green-100 transition-colors duration-300">
+                    <IconComponent className={`h-6 w-6 sm:h-8 sm:w-8 ${service.color}`} />
                   </div>
-                  <CardTitle className="text-xl text-gray-900">{service.title}</CardTitle>
-                  <CardDescription className="text-sm text-gray-600 mt-2">{service.description}</CardDescription>
+                  <CardTitle className="text-lg sm:text-xl text-gray-900">{service.title}</CardTitle>
+                  <CardDescription className="text-xs sm:text-sm text-gray-600 mt-1 sm:mt-2">{service.description}</CardDescription>
                 </CardHeader>
-                <CardContent className="text-center pt-4">
-                  <div className="mb-5">
-                    <span className="text-3xl font-bold text-gray-900">£{service.deposit}</span>
-                    <span className="text-sm text-gray-600 ml-1">deposit</span>
+                <CardContent className="text-center pt-3 sm:pt-4">
+                  <div className="mb-4 sm:mb-5">
+                    <span className="text-2xl sm:text-3xl font-bold text-gray-900">£{service.deposit}</span>
+                    <span className="text-xs sm:text-sm text-gray-600 ml-1">deposit</span>
                   </div>
                   <Button
                     onClick={() => handleServiceClick(service)}
-                    className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-xl transition-all duration-300 transform hover:-translate-y-1"
+                    className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-2.5 sm:py-3 rounded-xl transition-all duration-300 transform hover:-translate-y-1 text-sm sm:text-base"
                   >
                     {onServiceSelect ? "Book This Service" : "Book Now"}
                   </Button>
@@ -141,19 +141,19 @@ export function ServicesGrid({ onServiceSelect }: ServicesGridProps) {
           })}
         </div>
 
-        <div className="bg-green-50 rounded-2xl p-6 max-w-4xl mx-auto border border-green-100">
+        <div className="bg-green-50 rounded-xl sm:rounded-2xl p-4 sm:p-6 max-w-4xl mx-auto border border-green-100">
           <div className="text-center">
-            <p className="text-green-800">
+            <p className="text-green-800 text-sm sm:text-base">
               <span className="font-bold">Deposits are part of your total, not extra.</span> If we can't assign a Gas Safe engineer within 2 hours, we refund automatically.
             </p>
-            <div className="mt-4 flex flex-wrap justify-center gap-3">
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-white text-green-700 text-sm font-medium border border-green-200">
+            <div className="mt-3 sm:mt-4 flex flex-wrap justify-center gap-2 sm:gap-3">
+              <span className="inline-flex items-center px-2 py-1 sm:px-3 sm:py-1.5 rounded-full bg-white text-green-700 text-xs sm:text-sm font-medium border border-green-200">
                 ✓ 24/7 Emergency Support
               </span>
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-white text-green-700 text-sm font-medium border border-green-200">
+              <span className="inline-flex items-center px-2 py-1 sm:px-3 sm:py-1.5 rounded-full bg-white text-green-700 text-xs sm:text-sm font-medium border border-green-200">
                 ✓ 10-Year Warranty
               </span>
-              <span className="inline-flex items-center px-3 py-1 rounded-full bg-white text-green-700 text-sm font-medium border border-green-200">
+              <span className="inline-flex items-center px-2 py-1 sm:px-3 sm:py-1.5 rounded-full bg-white text-green-700 text-xs sm:text-sm font-medium border border-green-200">
                 ✓ Fixed Pricing
               </span>
             </div>
@@ -165,67 +165,67 @@ export function ServicesGrid({ onServiceSelect }: ServicesGridProps) {
       <Dialog open={isModalOpen} onOpenChange={setIsModalOpen}>
         <DialogContent className="sm:max-w-md rounded-2xl">
           <DialogHeader>
-            <DialogTitle className="text-2xl">Secure Your Booking</DialogTitle>
+            <DialogTitle className="text-xl sm:text-2xl">Secure Your Booking</DialogTitle>
             <DialogDescription>
               Pay £{selectedService?.deposit} deposit for {selectedService?.title}
             </DialogDescription>
           </DialogHeader>
 
-          <form onSubmit={handlePayment} className="space-y-4">
+          <form onSubmit={handlePayment} className="space-y-3 sm:space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="name">Cardholder Name</Label>
+              <Label htmlFor="name" className="text-sm sm:text-base">Cardholder Name</Label>
               <Input
                 id="name"
                 placeholder="John Smith"
                 value={paymentData.name}
                 onChange={(e) => setPaymentData((prev) => ({ ...prev, name: e.target.value }))}
                 required
-                className="rounded-xl"
+                className="rounded-xl py-2 sm:py-3 text-sm sm:text-base"
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="cardNumber">Card Number</Label>
+              <Label htmlFor="cardNumber" className="text-sm sm:text-base">Card Number</Label>
               <Input
                 id="cardNumber"
                 placeholder="1234 5678 9012 3456"
                 value={paymentData.cardNumber}
                 onChange={(e) => setPaymentData((prev) => ({ ...prev, cardNumber: e.target.value }))}
                 required
-                className="rounded-xl"
+                className="rounded-xl py-2 sm:py-3 text-sm sm:text-base"
               />
             </div>
 
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-3 sm:gap-4">
               <div className="space-y-2">
-                <Label htmlFor="expiry">Expiry Date</Label>
+                <Label htmlFor="expiry" className="text-sm sm:text-base">Expiry Date</Label>
                 <Input
                   id="expiry"
                   placeholder="MM/YY"
                   value={paymentData.expiryDate}
                   onChange={(e) => setPaymentData((prev) => ({ ...prev, expiryDate: e.target.value }))}
                   required
-                  className="rounded-xl"
+                  className="rounded-xl py-2 sm:py-3 text-sm sm:text-base"
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="cvv">CVV</Label>
+                <Label htmlFor="cvv" className="text-sm sm:text-base">CVV</Label>
                 <Input
                   id="cvv"
                   placeholder="123"
                   value={paymentData.cvv}
                   onChange={(e) => setPaymentData((prev) => ({ ...prev, cvv: e.target.value }))}
                   required
-                  className="rounded-xl"
+                  className="rounded-xl py-2 sm:py-3 text-sm sm:text-base"
                 />
               </div>
             </div>
 
             <div className="flex gap-3 pt-4">
-              <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)} className="flex-1 rounded-xl">
+              <Button type="button" variant="outline" onClick={() => setIsModalOpen(false)} className="flex-1 rounded-xl py-2 sm:py-3 text-sm sm:text-base">
                 Cancel
               </Button>
-              <Button type="submit" className="flex-1 bg-green-600 hover:bg-green-700 text-white rounded-xl">
+              <Button type="submit" className="flex-1 bg-green-600 hover:bg-green-700 text-white rounded-xl py-2 sm:py-3 text-sm sm:text-base">
                 Pay £{selectedService?.deposit}
               </Button>
             </div>

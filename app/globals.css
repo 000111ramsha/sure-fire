@@ -123,4 +123,28 @@
   body {
     @apply bg-background text-foreground;
   }
+  
+  /* Ensure proper responsive behavior */
+  img {
+    @apply max-w-full h-auto;
+  }
+  
+  /* Improve mobile touch targets */
+  button, a, input, select {
+    @apply min-h-[44px] min-w-[44px];
+  }
+  
+  /* Better text rendering on mobile */
+  body {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  
+  /* Ensure proper viewport handling */
+  @media (max-width: 767px) {
+    body {
+      font-size: 16px; /* Prevent iOS Safari zoom on input focus */
+    }
+  }
 }
